@@ -23,13 +23,6 @@ def rotate_quote():
     today = datetime.now(tz).date()
     
     with get_db_context() as db:
-        # Check if today's quote already exists
-        existing_daily = db.query(DailyQuote).filter(DailyQuote.date == today).first()
-        
-        if existing_daily:
-            print("Quote already set for today")
-            return
-        
         # Get total number of quotes
         total_quotes = db.query(Quote).count()
         
@@ -37,24 +30,32 @@ def rotate_quote():
             print("Error: No quotes in database")
             sys.exit(1)
         
-        # Get last used quote to determine next one
+        # Get last used quote_id from daily_quote table
         last_daily = db.query(DailyQuote).order_by(DailyQuote.date.desc()).first()
         
         if last_daily:
-            # Sequential selection: get next quote
+            # Get next quote (last_id + 1)
             last_quote_id = last_daily.quote_id
             next_quote = db.query(Quote).filter(Quote.id > last_quote_id).order_by(Quote.id).first()
             
-            # If no next quote found, loop back to first quote
+            # If at end, loop back to first quote
             if not next_quote:
                 next_quote = db.query(Quote).order_by(Quote.id).first()
         else:
             # First time running, start with first quote
             next_quote = db.query(Quote).order_by(Quote.id).first()
         
-        # Insert new daily quote
-        new_daily = DailyQuote(quote_id=next_quote.id, date=today)
-        db.add(new_daily)
+        # Check if today already has a quote
+        existing_daily = db.query(DailyQuote).filter(DailyQuote.date == today).first()
+        
+        if existing_daily:
+            # Update existing entry
+            existing_daily.quote_id = next_quote.id
+        else:
+            # Insert new entry
+            new_daily = DailyQuote(quote_id=next_quote.id, date=today)
+            db.add(new_daily)
+        
         db.commit()
         
         print(f"Set quote for today: '{next_quote.text[:50]}...' by {next_quote.author}")
