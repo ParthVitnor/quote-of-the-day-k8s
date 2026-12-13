@@ -1,0 +1,11 @@
+venv
+.env
+.env.example
+.git
+.gitignore
+compose.yml
+Dockerfile
+.dockerignore
+LICENSE
+__pycache__
+*.pyc
