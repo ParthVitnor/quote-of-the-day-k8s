@@ -81,10 +81,59 @@ def get_daily_quote(db: Session) -> dict:
     }
 
 
+def auto_seed_database():
+    """
+    Auto-seed database if empty.
+    Loads quotes from data/quotes.yaml on first run.
+    """
+    import os
+    import yaml
+    from app.database import get_db_context
+    
+    with get_db_context() as db:
+        # Check if database already has quotes
+        quote_count = db.query(Quote).count()
+        
+        if quote_count > 0:
+            print(f"Database already has {quote_count} quotes, skipping seed")
+            return
+        
+        print("Database is empty. Loading quotes from data/quotes.yaml...")
+        
+        # Load quotes from YAML file
+        yaml_path = os.path.join(settings.DATA_DIR, "quotes.yaml")
+        
+        if not os.path.exists(yaml_path):
+            print(f"Warning: {yaml_path} not found. No quotes loaded.")
+            return
+        
+        with open(yaml_path, 'r', encoding='utf-8') as file:
+            data = yaml.safe_load(file) or {}
+            quotes = data.get('quotes', [])
+            
+            if not quotes:
+                print("Warning: No quotes found in YAML file")
+                return
+            
+            # Insert quotes
+            inserted = 0
+            for quote_data in quotes:
+                text = (quote_data.get('text') or '').strip()
+                author = (quote_data.get('author') or '').strip()
+                
+                if text and author:
+                    db.add(Quote(text=text, author=author))
+                    inserted += 1
+            
+            db.commit()
+            print(f"Successfully seeded {inserted} quotes")
+
+
 @app.on_event("startup")
 async def startup_event():
     """Initialize database on application startup."""
     init_db()
+    auto_seed_database()
 
 
 @app.get("/health")
