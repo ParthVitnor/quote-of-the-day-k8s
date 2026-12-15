@@ -1,21 +1,41 @@
-FROM python:3.11-slim
+# Stage 1: Builder - Install dependencies
+FROM python:3.11-slim AS builder
 
-WORKDIR /app
+WORKDIR /code
 
-# Environment variables
-ENV PYTHONUNBUFFERED=1 \
-    TIMEZONE=Asia/Kolkata
+# Install build dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc && \
+    rm -rf /var/lib/apt/lists/*
 
-# Copy requirements first (layer caching)
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Copy and install Python dependencies
 COPY requirements.txt .
-
-# Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-RUN groupadd non-root-usr-group && useradd -g non-root-usr-group -m usr-one
+
+# Stage 2: Runtime - Final lightweight image
+FROM python:3.11-slim
+
+WORKDIR /code
+
+# Environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TIMEZONE=Asia/Kolkata \
+    PATH="/opt/venv/bin:$PATH"
+
+# Copy installed dependencies from builder stage
+COPY --from=builder /opt/venv /opt/venv
+
+# Create non-root user and set ownership
+RUN groupadd non-root-usr-group && useradd -g non-root-usr-group -m usr-one 
 
 COPY --chown=usr-one:non-root-usr-group . .
 
+# Switch to non-root user
 USER usr-one
 
 # Expose port
