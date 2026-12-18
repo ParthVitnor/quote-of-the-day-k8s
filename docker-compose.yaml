@@ -1,0 +1,25 @@
+services:
+  quote-of-the-day:
+    image: parth2109/quote-of-the-day:1.0
+    environment:
+      DATABASE_URL: postgresql+psycopg://quoteuser:changeme@postgres:5432/quotedb
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: quotedb
+      DB_USER: quoteuser
+      DB_PASSWORD: changeme
+      TIMEZONE: Asia/Kolkata
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+   
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quoteuser
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: quotedb
+    ports:
+      - "5432:5432"
