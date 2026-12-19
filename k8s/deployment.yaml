@@ -1,0 +1,23 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  namespace: quote-of-the-day-ns
+  name: quotes-deployment
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels: 
+      app: quote-web-app
+
+  template:
+    metadata:
+      labels:
+        app: quote-web-app 
+    spec:
+      containers:
+        - name: quote-of-the-day
+          image: parth2109/quote-of-the-day:1.0
+
+          ports: 
+            - containerPort: 8000
