@@ -21,3 +21,28 @@ spec:
 
           ports: 
             - containerPort: 8000
+
+          env:
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: postgress-config-map
+                  key: DB_HOST
+
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: postgress-config-map
+                  key: DB_PORT
+
+            - name: DB_USER
+              value: quotedb
+
+            - name: DB_PASSWORD
+              value: changeme
+              
+            - name: TIMEZONE
+              valueFrom:
+                configMapKeyRef:
+                  name: postgress-config-map
+                  key: TIMEZONE
