@@ -1,4 +1,3 @@
-
 .DS_Store
 
 # Python
@@ -9,5 +8,6 @@ __pycache__/
 venv/
 .venv
 
-
 .env
+
+secrets.yaml
