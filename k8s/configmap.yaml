@@ -7,7 +7,9 @@ metadata:
 data: 
   DB_HOST: postgress
   DB_PORT: "5432"
+  DB_NAME: quotedb
   TIMEZONE: Asia/Kolkata
+  DATABASE_URL: postgresql+psycopg://quoteuser:changeme@postgres:5432/quotedb
 
 
 
