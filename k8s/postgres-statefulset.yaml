@@ -5,7 +5,7 @@ metadata:
   namespace: quote-of-the-day-ns
   
 spec:
-  serviceName: postgres-service
+  serviceName: postgres
   replicas: 1
   selector:
     matchLabels:
@@ -25,18 +25,18 @@ spec:
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
-                  name: postgress-secret
+                  name: postgres-secret
                   key: DB_USER
 
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: postgress-secret
+                  name: postgres-secret
                   key: DB_PASSWORD
 
             - name: POSTGRES_DB
               valueFrom:
                 configMapKeyRef:
-                  name: postgress-config-map
+                  name: postgres-config-map
                   key: DB_NAME
 

@@ -1,11 +1,11 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: postgress-config-map
+  name: postgres-config-map
   namespace: quote-of-the-day-ns
 
 data: 
-  DB_HOST: postgress
+  DB_HOST: postgres
   DB_PORT: "5432"
   DB_NAME: quotedb
   TIMEZONE: Asia/Kolkata

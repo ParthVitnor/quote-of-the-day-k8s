@@ -22,4 +22,4 @@ spec:
               command: ["python", "scripts/rotate_quote.py"]
               envFrom:
                 - configMapRef:
-                    name: postgress-config-map
+                    name: postgres-config-map
