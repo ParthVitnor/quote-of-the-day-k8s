@@ -7,11 +7,11 @@ spec:
   schedule: "0 0 * * *"
   timeZone: "Asia/Kolkata"
   concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 2
+  successfulJobsHistoryLimit: 2
   jobTemplate:
     spec:
       backoffLimit: 2
-      failedJobsHistoryLimit: 2
-      successfulJobsHistoryLimit: 2
       template:
         spec:
           restartPolicy: OnFailure
