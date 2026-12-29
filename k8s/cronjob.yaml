@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: quote-of-the-day-cronjob
+  namespace: quote-of-the-day-ns
+spec:
+  schedule: "0 0 * * *"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      failedJobsHistoryLimit: 2
+      successfulJobsHistoryLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: quote-rotation
+              image: parth2109/quote-of-the-day:1.0
+              imagePullPolicy: IfNotPresent
+              command: ["python", "scripts/rotate_quote.py"]
+              envFrom:
+                - configMapRef:
+                    name: postgress-config-map
