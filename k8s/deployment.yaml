@@ -15,6 +15,21 @@ spec:
       labels:
         app: quote-web-app 
     spec:
+      initContainers:
+        - name: init-container
+          image: postgres:16-alpine
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h "$DB_HOST" -p "$DB_PORT"; do
+                echo "Waiting for PostgreSQL to be ready..."
+                sleep 2
+              done
+          envFrom:
+            - configMapRef:
+                name: postgres-config-map
+
       containers:
         - name: quote-of-the-day
           image: parth2109/quote-of-the-day:1.0
