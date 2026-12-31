@@ -20,6 +20,13 @@ spec:
               image: parth2109/quote-of-the-day:1.0
               imagePullPolicy: IfNotPresent
               command: ["python", "scripts/rotate_quote.py"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 250m
+                  memory: 256Mi
               envFrom:
                 - configMapRef:
                     name: postgres-config-map

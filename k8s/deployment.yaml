@@ -29,13 +29,28 @@ spec:
           envFrom:
             - configMapRef:
                 name: postgres-config-map
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
 
       containers:
         - name: quote-of-the-day
           image: parth2109/quote-of-the-day:1.0
 
-          ports: 
+          ports:
             - containerPort: 8000
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
 
           livenessProbe:
             httpGet:
