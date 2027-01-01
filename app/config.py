@@ -15,7 +15,7 @@ class Settings:
     # Database configuration
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL",
-        "postgresql://quoteuser:changeme@localhost:5432/quotedb"
+        "postgresql+psycopg://quoteuser:changeme@localhost:5432/quotedb"
     )
     DB_HOST: str = os.getenv("DB_HOST", "localhost")
     DB_PORT: int = int(os.getenv("DB_PORT", "5432"))
