@@ -110,7 +110,7 @@
   <rect x="960" y="335" width="217" height="235" rx="12" fill="#ffffff" stroke="#326ce5" stroke-width="2"/>
   <use href="#i-db" x="994" y="370"/>
   <text x="1025" y="366" class="kind">StatefulSet</text>
-  <text x="1025" y="388" class="info">postgres-statefulset</text>
+  <text x="1025" y="388" class="info" style="font-size:14px">postgres-statefulset</text>
   <rect x="978" y="408" width="181" height="66" rx="8" fill="#dbeafe" stroke="#326ce5" stroke-width="1.5"/>
   <use href="#cube" x="1001" y="441" fill="#ffffff" stroke="#326ce5"/>
   <text x="1022" y="437" class="kind">Pod</text>
