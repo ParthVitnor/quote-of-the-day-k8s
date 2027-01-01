@@ -255,8 +255,6 @@ uvicorn app.main:app --reload
 
 Open <http://localhost:8000>.
 
-The `.env` file is required, because the built-in default for `DATABASE_URL` uses a database driver that is not in `requirements.txt`.
-
 <br><br>
 
 ## License
