@@ -5,7 +5,6 @@ metadata:
   name: quotes-deployment
 
 spec:
-  replicas: 2
   selector:
     matchLabels: 
       app: quote-web-app
