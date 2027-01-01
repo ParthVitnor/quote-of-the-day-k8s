@@ -1,12 +1,26 @@
-.DS_Store
-venv
+# Secrets and local settings
 .env
 .env.example
+k8s
+
+# Git
 .git
 .gitignore
-compose.yml
+.gitattributes
+
+# Python
+venv
+.venv
+**/__pycache__
+**/*.pyc
+
+# Docker
 Dockerfile
+docker-compose.yaml
 .dockerignore
+
+# Docs and system files
+docs
+README.md
 LICENSE
-__pycache__
-*.pyc
+**/.DS_Store
