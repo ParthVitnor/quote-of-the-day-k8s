@@ -13,10 +13,13 @@ class Settings:
     """Application settings loaded from environment variables."""
     
     # Database configuration
+    # The only setting used to connect. "+psycopg" selects psycopg 3, the driver
+    # in requirements.txt.
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL",
         "postgresql+psycopg://quoteuser:changeme@localhost:5432/quotedb"
     )
+    # Loaded for reference. The app does not use these to connect.
     DB_HOST: str = os.getenv("DB_HOST", "localhost")
     DB_PORT: int = int(os.getenv("DB_PORT", "5432"))
     DB_NAME: str = os.getenv("DB_NAME", "quotedb")
@@ -24,8 +27,10 @@ class Settings:
     DB_PASSWORD: str = os.getenv("DB_PASSWORD", "changeme")
     
     # Application configuration
+    # HOST and PORT are only used when running: python -m app.main
     PORT: int = int(os.getenv("PORT", "8000"))
     HOST: str = os.getenv("HOST", "0.0.0.0")
+    # Decides when a new day, and so a new quote, starts
     TIMEZONE: str = os.getenv("TIMEZONE", "Asia/Kolkata")
     
     # Paths

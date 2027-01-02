@@ -5,6 +5,7 @@ metadata:
   name: quotes-deployment
 
 spec:
+  # No replicas here: the autoscaler in hpa.yaml sets the number of pods
   selector:
     matchLabels: 
       app: quote-web-app
@@ -14,6 +15,7 @@ spec:
       labels:
         app: quote-web-app 
     spec:
+      # Wait for PostgreSQL, because the app creates its tables at startup
       initContainers:
         - name: init-container
           image: postgres:16-alpine

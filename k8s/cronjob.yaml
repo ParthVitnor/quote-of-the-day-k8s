@@ -5,6 +5,7 @@ metadata:
   namespace: quote-of-the-day-ns
 spec:
   schedule: "0 0 * * *"
+  # Keep the same as TIMEZONE in configmap.yaml
   timeZone: "Asia/Kolkata"
   concurrencyPolicy: Forbid
   failedJobsHistoryLimit: 2

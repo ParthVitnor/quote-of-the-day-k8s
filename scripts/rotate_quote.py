@@ -50,6 +50,8 @@ def rotate_quote():
         
         if existing_daily:
             # Update existing entry
+            # This happens if someone opened the page before this job ran, or if the
+            # script is run again. The earlier quote is replaced and so skipped.
             existing_daily.quote_id = next_quote.id
         else:
             # Insert new entry

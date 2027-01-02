@@ -43,6 +43,7 @@ def seed_database():
     # Connect to database and insert quotes
     with get_db_context() as db:
         # Load existing quotes into memory for deduplication
+        # The tables must already exist: starting the app once creates them
         existing = {(q.text, q.author) for q in db.query(Quote).all()}
         
         # Insert quotes

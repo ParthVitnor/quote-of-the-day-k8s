@@ -32,6 +32,7 @@ class DailyQuote(Base):
     
     id = Column(Integer, primary_key=True, index=True)
     quote_id = Column(Integer, ForeignKey("quotes.id"), nullable=False)
+    # Unique, so there can only be one quote per day
     date = Column(Date, unique=True, nullable=False, index=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     

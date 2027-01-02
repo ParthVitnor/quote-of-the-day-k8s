@@ -16,4 +16,5 @@ spec:
         name: cpu
         target:
           type: Utilization
+          # Percentage of the CPU request in deployment.yaml. Needs Metrics Server
           averageUtilization: 70

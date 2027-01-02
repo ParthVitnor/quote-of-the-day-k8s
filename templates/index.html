@@ -119,6 +119,7 @@
     };
 
     // Get today's date
+    // This uses the visitor's clock, so it can differ from the server's TIMEZONE
     const today = new Date();
     const formattedDate = today.toLocaleDateString('en-US', { 
       month: 'long', 

@@ -39,6 +39,8 @@ def get_daily_quote(db: Session) -> dict:
     
     if not daily_quote:
         # No quote set for today, run rotation logic
+        # On Kubernetes, the CronJob normally does this at midnight and this is the
+        # backup. With Docker Compose, this is the only thing that changes the quote.
         total_quotes = db.query(Quote).count()
         
         if total_quotes == 0:
@@ -142,6 +144,8 @@ async def health_check():
     Health check endpoint for Kubernetes liveness and readiness probes.
     Returns JSON with status.
     """
+    # This does not check the database, so a database outage does not make
+    # Kubernetes restart the web pods
     return {"status": "ok"}
 
 

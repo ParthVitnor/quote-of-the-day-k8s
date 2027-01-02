@@ -8,7 +8,9 @@ data:
   DB_HOST: postgres
   DB_PORT: "5432"
   DB_NAME: quotedb
+  # Keep the same as timeZone in cronjob.yaml
   TIMEZONE: Asia/Kolkata
+  # The username and password must match the Secret
   DATABASE_URL: postgresql+psycopg://quoteuser:changeme@postgres:5432/quotedb
 
 
